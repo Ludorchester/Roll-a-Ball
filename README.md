@@ -14,11 +14,11 @@
 
 ## 📚 初学者の方へ（まずはこちらをチェック！）
 
-チーム開発の心得や、Git・SourceTree の詳しいセットアップ方法などは **[GitHub Wiki（Home）](https://github.com/R-production004682/Roll-a-Ball/wiki)** にまとめています！
+チーム開発の心得や、Git・SourceTree の詳しいセットアップ方法などは **[GitHub Wiki（Home）](https://github.com/Ludorchester/Roll-a-Ball/wiki)** にまとめています！
 
 初めての方や開発環境の構築に不安がある方は、まず Wiki のトップページ（Home）を読んでから作業を始めましょう ✨
 
-* 📖 **[GitHub Wiki（Home）を開く](https://github.com/R-production004682/Roll-a-Ball/wiki)**
+* 📖 **[GitHub Wiki（Home）を開く](https://github.com/Ludorchester/Roll-a-Ball/wiki)**
 
 ---
 
@@ -35,7 +35,6 @@
 
 Unity の **Tools → Roll-a-Ball → Build Windows** から、Windows 64bit・1920×1080 のビルドを実行できます。
 「Windows ビルド」で生成し、「出力フォルダーを開く」で確認できます。標準の出力先は `Roll-a-Ball/Builds/Windows/` です。
-操作と設定の詳細は [Windows ビルドツール](Docs/WindowsBuild.md) を参照してください。
 
 ブラウザーでの確認用には **Tools → Roll-a-Ball → Build WebGL and Publish** を使用できます。
 WebGL ビルド成功後に GitHub Pages へ公開し、プレイ URL を `@roll-a-ball` へのメンション付きで Discord に通知します。
