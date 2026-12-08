@@ -14,11 +14,11 @@
 
 ## 📚 初学者の方へ（まずはこちらをチェック！）
 
-チーム開発の心得や、Git・SourceTree の詳しいセットアップ方法などは **[GitHub Wiki（Home）](https://github.com/R-production004682/Roll-a-Ball/wiki)** にまとめています！
+チーム開発の心得や、Git・SourceTree の詳しいセットアップ方法などは **[GitHub Wiki（Home）](https://github.com/Ludorchester/Roll-a-Ball/wiki)** にまとめています！
 
 初めての方や開発環境の構築に不安がある方は、まず Wiki のトップページ（Home）を読んでから作業を始めましょう ✨
 
-* 📖 **[GitHub Wiki（Home）を開く](https://github.com/R-production004682/Roll-a-Ball/wiki)**
+* 📖 **[GitHub Wiki（Home）を開く](https://github.com/Ludorchester/Roll-a-Ball/wiki)**
 
 ---
 
