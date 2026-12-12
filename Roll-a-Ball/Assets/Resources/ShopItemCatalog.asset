@@ -13,83 +13,245 @@ MonoBehaviour:
   m_Name: ShopItemCatalog
   m_EditorClassIdentifier: Assembly-CSharp::Roll_a_Ball.OutGame.ShopItemCatalog
   items:
-  - id: dummy-item-01
+  - id: aqua
     displayOrder: 1
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 01"
-    description: "\u5546\u54C1\u8AAC\u660E 01"
-    price: 100
-    purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-02
-    displayOrder: 2
-    category: "\u30B3\u30EC\u30AF\u30B7\u30E7\u30F3"
-    displayName: "\u4F1D\u8AAC\u306E\u7D75"
-    description: "\u753B\u4F2F\u30C1\u30E3\u30FC\u30CF\u30F3\u304C\u4F5C\u3063\u305F\u4F1D\u8AAC\u306E\u7D75"
-    price: 99999
-    purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-03
-    displayOrder: 3
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 03"
-    description: "\u5546\u54C1\u8AAC\u660E 03"
+    category: "\u30DC\u30FC\u30EB"
+    displayName: "\u6C34\u306E\u7CBE\u970A"
+    description: "\u4E00\u6EF4\u306E\u6D77\u3092\u3001\u624B\u306E\u3072\u3089\u306B\u3002\u5742\u3067\u6C34\u9762\u304C\u50BE\u304D\u3001\u7740\u5730\u3067\u6CE1\u304C\u5F3E\u3051\u307E\u3059\u3002"
     price: 300
     purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-04
-    displayOrder: 4
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 04"
-    description: "\u5546\u54C1\u8AAC\u660E 04"
-    price: 400
+    icon: {fileID: 21300000, guid: 0430ce3a70330014c9277a2e9938f80e, type: 3}
+    slot: 0
+    requirement: 3
+    previewHue: 178DD6
+  - id: apple
+    displayOrder: 2
+    category: "\u30DC\u30FC\u30EB"
+    displayName: "\u5B8C\u719F\u308A\u3093\u3054"
+    description: "\u3064\u3084\u3064\u3084\u306E\u679C\u76AE\u306B\u5C0F\u3055\u306A\u8449\u3063\u3071\u3002\u8EE2\u304C\u3059\u305F\u3073\u306B\u304F\u308B\u308A\u3068\u8E0A\u308A\u307E\u3059\u3002"
+    price: 80
     purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-05
+    icon: {fileID: 21300000, guid: 313a475040d4d384888763c2857fae9b, type: 3}
+    slot: 0
+    requirement: 0
+    previewHue: EF7050
+  - id: football
+    displayOrder: 3
+    category: "\u30DC\u30FC\u30EB"
+    displayName: "\u30B9\u30C8\u30E9\u30A4\u30AB\u30FC"
+    description: "\u767D\u3068\u7D3A\u306E\u30AF\u30E9\u30B7\u30C3\u30AF\u306A\u8A66\u5408\u7403\u3002\u56DE\u8EE2\u306E\u901F\u3055\u307E\u3067\u304F\u3063\u304D\u308A\u3002"
+    price: 100
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: a2ab64149d4a89145b973713a3cb7942, type: 3}
+    slot: 0
+    requirement: 0
+    previewHue: 378879
+  - id: wood
+    displayOrder: 4
+    category: "\u30DC\u30FC\u30EB"
+    displayName: "\u68EE\u306E\u6728\u7389"
+    description: "\u5E74\u8F2A\u3092\u523B\u3093\u3060\u3001\u624B\u78E8\u304D\u306E\u6728\u7389\u3002\u9759\u304B\u306A\u9053\u306B\u6728\u306E\u97F3\u304C\u97FF\u304D\u307E\u3059\u3002"
+    price: 120
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 5ff2f70bda428734ab5d4d4e3b461cfc, type: 3}
+    slot: 0
+    requirement: 1
+    previewHue: BE7C3A
+  - id: crystal
     displayOrder: 5
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 05"
-    description: "\u5546\u54C1\u8AAC\u660E 05"
+    category: "\u30DC\u30FC\u30EB"
+    displayName: "\u6C37\u6676\u30AC\u30E9\u30B9"
+    description: "\u8679\u8272\u306E\u5149\u3092\u9589\u3058\u8FBC\u3081\u305F\u30AB\u30C3\u30C8\u30AC\u30E9\u30B9\u3002\u89D2\u5EA6\u306B\u5408\u308F\u305B\u3066\u304D\u3089\u3081\u304D\u307E\u3059\u3002"
+    price: 200
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 1a6972ed8997f6547bcba3553219c6eb, type: 3}
+    slot: 0
+    requirement: 0
+    previewHue: BF79EE
+  - id: cosmos
+    displayOrder: 6
+    category: "\u30DC\u30FC\u30EB"
+    displayName: "\u5C0F\u3055\u306A\u5B87\u5B99"
+    description: "\u661F\u96F2\u306E\u5965\u3067\u661F\u304C\u77AC\u304D\u3001\u5149\u306E\u74B0\u304C\u5DE1\u308A\u307E\u3059\u3002"
     price: 500
     purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-06
-    displayOrder: 6
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 06"
-    description: "\u5546\u54C1\u8AAC\u660E 06"
-    price: 600
-    purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-07
+    icon: {fileID: 21300000, guid: f27f5ec2bd0b8c74089d394897a9590a, type: 3}
+    slot: 0
+    requirement: -1
+    previewHue: 6B36E0
+  - id: gold
     displayOrder: 7
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 07"
-    description: "\u5546\u54C1\u8AAC\u660E 07"
-    price: 700
+    category: "\u30DC\u30FC\u30EB"
+    displayName: "\u9EC4\u91D1\u306E\u30DC\u30FC\u30EB"
+    description: "\u3059\u3079\u3066\u306E\u30B3\u30A4\u30F3\u3092\u96C6\u3081\u305F\u65C5\u4EBA\u3078\u3002\u671D\u65E5\u306E\u3088\u3046\u306B\u8F1D\u304F\u7279\u5225\u306A\u4E00\u7403\u3002"
+    price: 0
     purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-08
+    icon: {fileID: 21300000, guid: 85b74e2d6a1b1b34a9f1b898b53fc82a, type: 3}
+    slot: 0
+    requirement: -2
+    previewHue: EEA31B
+  - id: leaf
     displayOrder: 8
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 08"
-    description: "\u5546\u54C1\u8AAC\u660E 08"
-    price: 800
+    category: "\u8ECC\u8DE1"
+    displayName: "\u6728\u306E\u8449\u306E\u821E"
+    description: "\u82E5\u8449\u304C\u304F\u308B\u304F\u308B\u3068\u821E\u3044\u4E0A\u304C\u308A\u3001\u901A\u3063\u305F\u9053\u306B\u7DD1\u306E\u4F59\u97FB\u3092\u6B8B\u3057\u307E\u3059\u3002"
+    price: 60
     purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-09
+    icon: {fileID: 21300000, guid: bb1f858a207a45b4b8b45f1a279ae54e, type: 3}
+    slot: 1
+    requirement: 1
+    previewHue: 6EBC4B
+  - id: bloom
     displayOrder: 9
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 09"
-    description: "\u5546\u54C1\u8AAC\u660E 09"
-    price: 900
+    category: "\u8ECC\u8DE1"
+    displayName: "\u685C\u5439\u96EA"
+    description: "\u8D70\u308B\u307B\u3069\u3075\u308F\u308A\u3068\u5E83\u304C\u308B\u3001\u6625\u8272\u306E\u82B1\u3073\u3089\u3002"
+    price: 120
     purchaseLimit: 1
-    icon: {fileID: 0}
-  - id: dummy-item-10
+    icon: {fileID: 21300000, guid: da4d28927997b174b9325a51bfae61a1, type: 3}
+    slot: 1
+    requirement: 0
+    previewHue: F089B9
+  - id: wisp
     displayOrder: 10
-    category: "\u30A8\u30D5\u30A7\u30AF\u30C8"
-    displayName: "\u30C0\u30DF\u30FC\u5546\u54C1 10"
-    description: "\u5546\u54C1\u8AAC\u660E 10"
-    price: 1000
+    category: "\u8ECC\u8DE1"
+    displayName: "\u86CD\u306E\u5C0E\u304D"
+    description: "\u6728\u9670\u306B\u6DE1\u3044\u5149\u3092\u706F\u3059\u3001\u30DF\u30F3\u30C8\u8272\u306E\u5C0F\u3055\u306A\u86CD\u305F\u3061\u3002"
+    price: 150
     purchaseLimit: 1
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: a975ce5bcdd0bfe409368c64f71de898, type: 3}
+    slot: 1
+    requirement: 2
+    previewHue: 089574
+  - id: surf
+    displayOrder: 11
+    category: "\u8ECC\u8DE1"
+    displayName: "\u6C34\u3057\u3076\u304D"
+    description: "\u900F\u660E\u306A\u98DB\u6CAB\u3068\u3001\u3059\u3050\u306B\u4E7E\u304F\u6C34\u8272\u306E\u8DB3\u8DE1\u3002"
+    price: 180
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 4ed32bc309bdc764892af4ef1e88b86c, type: 3}
+    slot: 1
+    requirement: 3
+    previewHue: 089DD9
+  - id: comet
+    displayOrder: 12
+    category: "\u8ECC\u8DE1"
+    displayName: "\u6D41\u661F"
+    description: "\u52A0\u901F\u3059\u308B\u3068\u5C3E\u304C\u4F38\u3073\u3001\u706B\u306E\u7C89\u304C\u91D1\u8272\u306B\u307B\u3069\u3051\u307E\u3059\u3002"
+    price: 250
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: af99a3d7247131a4593426ece17f7d9a, type: 3}
+    slot: 1
+    requirement: 0
+    previewHue: C43928
+  - id: rainbow
+    displayOrder: 13
+    category: "\u8ECC\u8DE1"
+    displayName: "\u8679\u306E\u8ECC\u8DE1"
+    description: "\u4E03\u8272\u306E\u30EA\u30DC\u30F3\u3092\u3072\u3068\u7B46\u3002\u30B8\u30E3\u30F3\u30D7\u4E2D\u306F\u5927\u304D\u306A\u8679\u306B\u3002"
+    price: 350
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: b2a0a182e0c3cf04fa09e00e108d6eb2, type: 3}
+    slot: 1
+    requirement: 0
+    previewHue: 4B45CF
+  - id: chick
+    displayOrder: 14
+    category: "\u76F8\u68D2"
+    displayName: "\u3072\u3088\u3053"
+    description: "\u5C0F\u3055\u306A\u8DB3\u3067\u4E00\u751F\u61F8\u547D\u8FFD\u3044\u304B\u3051\u307E\u3059\u3002\u6B62\u307E\u308B\u3068\u3001\u307B\u3063\u3068\u3072\u3068\u4F11\u307F\u3002"
+    price: 180
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 1a0a75addf6abf0479be4bf9c6a9877b, type: 3}
+    slot: 2
+    requirement: 0
+    previewHue: E68828
+  - id: butterfly
+    displayOrder: 15
+    category: "\u76F8\u68D2"
+    displayName: "\u7460\u7483\u306E\u8776"
+    description: "\u9752\u3044\u7FBD\u3092\u3072\u3089\u3072\u3089\u3002\u30B3\u30A4\u30F3\u3092\u62FE\u3046\u3068\u3046\u308C\u3057\u304F\u3066\u5B99\u8FD4\u308A\u3002"
+    price: 100
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 4303d7d7243a5464496583461a705697, type: 3}
+    slot: 2
+    requirement: 0
+    previewHue: 7274F5
+  - id: spirit
+    displayOrder: 16
+    category: "\u76F8\u68D2"
+    displayName: "\u68EE\u306E\u7CBE\u970A"
+    description: "\u65B0\u82BD\u3092\u306E\u305B\u305F\u68EE\u306E\u6848\u5185\u4EBA\u3002\u6DE1\u3044\u5149\u3092\u307E\u3068\u3063\u3066\u5BC4\u308A\u6DFB\u3044\u307E\u3059\u3002"
+    price: 300
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 06bc8378368645140afd5ab276d57203, type: 3}
+    slot: 2
+    requirement: 2
+    previewHue: 00B580
+  - id: rune
+    displayOrder: 17
+    category: "\u5FA9\u5E30"
+    displayName: "\u661F\u8AAD\u307F\u306E\u9B54\u6CD5\u9663"
+    description: "\u8DB3\u3082\u3068\u3067\u5149\u306E\u74B0\u304C\u5E83\u304C\u308A\u3001\u661F\u306E\u5370\u304C\u6D6E\u304B\u3073\u4E0A\u304C\u308A\u307E\u3059\u3002"
+    price: 130
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 2334d9c4ec549e4498c5d02700b2a8e1, type: 3}
+    slot: 3
+    requirement: 0
+    previewHue: 8546DF
+  - id: gather
+    displayOrder: 18
+    category: "\u5FA9\u5E30"
+    displayName: "\u5149\u306E\u304B\u3051\u3089"
+    description: "\u6563\u3089\u3070\u3063\u305F\u91D1\u8272\u306E\u5149\u304C\u96C6\u307E\u308A\u3001\u3082\u3046\u4E00\u5EA6\u65C5\u304C\u59CB\u307E\u308A\u307E\u3059\u3002"
+    price: 90
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 34948764ebe1710499f728a9b09ef227, type: 3}
+    slot: 3
+    requirement: 0
+    previewHue: D39E28
+  - id: ripple
+    displayOrder: 19
+    category: "\u5FA9\u5E30"
+    displayName: "\u6C34\u93E1\u306E\u6CE2\u7D0B"
+    description: "\u6C34\u9762\u3092\u6253\u3064\u4E00\u6EF4\u3002\u91CD\u306A\u308B\u6CE2\u7D0B\u3068\u98DB\u6CAB\u306E\u4E2D\u304B\u3089\u5FA9\u5E30\u3057\u307E\u3059\u3002"
+    price: 160
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: a7ddc46be3d74b342926052469126783, type: 3}
+    slot: 3
+    requirement: 0
+    previewHue: 0F8AC1
+  - id: fireworks
+    displayOrder: 20
+    category: "\u30B4\u30FC\u30EB"
+    displayName: "\u591C\u7A7A\u306E\u82B1\u706B"
+    description: "\u30B4\u30FC\u30EB\u306E\u4E21\u8107\u304B\u3089\u3001\u4E09\u8272\u306E\u5927\u8F2A\u304C\u6B21\u3005\u3068\u54B2\u304D\u307E\u3059\u3002"
+    price: 220
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 66a897efea302304b8fd4bf7e13970e9, type: 3}
+    slot: 4
+    requirement: 0
+    previewHue: 3455C3
+  - id: sakura
+    displayOrder: 21
+    category: "\u30B4\u30FC\u30EB"
+    displayName: "\u6E80\u958B\u306E\u795D\u798F"
+    description: "\u305F\u304F\u3055\u3093\u306E\u685C\u304C\u5F27\u3092\u63CF\u304D\u3001\u3086\u3063\u304F\u308A\u3068\u964D\u308A\u6CE8\u304E\u307E\u3059\u3002"
+    price: 140
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 91f6b67024f68da488d4fb3be1931e5f, type: 3}
+    slot: 4
+    requirement: 0
+    previewHue: C65398
+  - id: swarm
+    displayOrder: 22
+    category: "\u30B4\u30FC\u30EB"
+    displayName: "\u8776\u306E\u30D1\u30EC\u30FC\u30C9"
+    description: "\u8272\u3068\u308A\u3069\u308A\u306E\u8776\u304C\u8F2A\u3092\u63CF\u304D\u3001\u7A7A\u3078\u821E\u3044\u4E0A\u304C\u308A\u307E\u3059\u3002"
+    price: 200
+    purchaseLimit: 1
+    icon: {fileID: 21300000, guid: 6e96013cc6bbe384fb4f1f5e1649103b, type: 3}
+    slot: 4
+    requirement: 0
+    previewHue: 167A77

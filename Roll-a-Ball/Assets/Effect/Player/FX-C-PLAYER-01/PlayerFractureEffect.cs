@@ -69,7 +69,7 @@ public sealed class PlayerFractureEffect : MonoBehaviour
     /// 元メッシュの姿勢と色を引き継ぎ、毎回違う個数と切断面で割れ始める
     /// </summary>
     /// <returns>表示用の断面付き破片を準備できた場合だけ true</returns>
-    public bool Play(Mesh source, Transform sourceTransform, Color color, float groundHeight)
+    public bool Play(Mesh source, Transform sourceTransform, Color color, float groundHeight, Renderer skin = null)
     {
         Stop();
         if (source == null || !source.isReadable || fractureMaterial == null || crumbs == null)
@@ -100,6 +100,12 @@ public sealed class PlayerFractureEffect : MonoBehaviour
         }
         surfaceColor = color;
         propertyBlock ??= new MaterialPropertyBlock();
+        propertyBlock.Clear();
+        if (skin)
+        {
+            skin.GetPropertyBlock(propertyBlock);
+        }
+
         activeCount = meshes.Count;
         EnsureShards(activeCount);
         for (var i = 0; i < activeCount; i++)
@@ -115,6 +121,7 @@ public sealed class PlayerFractureEffect : MonoBehaviour
             mesh.vertices = vertices;
             mesh.RecalculateBounds();
             shard.filter.sharedMesh = mesh;
+            shard.renderer.sharedMaterial = skin ? skin.sharedMaterial : fractureMaterial;
             shard.direction = (shard.center - source.bounds.center).normalized;
             shard.tilt = Quaternion.Euler(Random.Range(-MaximumTiltDegrees, MaximumTiltDegrees),
                 Random.Range(-MaximumYawDegrees, MaximumYawDegrees), Random.Range(-MaximumTiltDegrees, MaximumTiltDegrees));

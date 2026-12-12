@@ -97,6 +97,8 @@ namespace Roll_a_Ball.OutGame
                     isUnlocked = sourceStage.isUnlocked || sourceStage.isCleared ||
                         string.Equals(sourceStage.stageId, initialStageId, System.StringComparison.Ordinal),
                     isCleared = sourceStage.isCleared,
+                    allCoins = sourceStage.allCoins,
+                    flawless = sourceStage.flawless,
                     clearTimes = clearTimes
                 });
             }
@@ -126,7 +128,8 @@ namespace Roll_a_Ball.OutGame
                 version = GameSaveData.CurrentVersion,
                 currency = source.currency,
                 stages = stages,
-                purchasedItemIds = purchasedItemIds
+                purchasedItemIds = purchasedItemIds,
+                equippedItemIds = new List<string>(source.equippedItemIds ?? new List<string>())
             };
             return true;
         }
@@ -212,6 +215,8 @@ namespace Roll_a_Ball.OutGame
                 stageId = stage.stageId,
                 isUnlocked = stage.isUnlocked,
                 isCleared = stage.isCleared,
+                allCoins = stage.allCoins,
+                flawless = stage.flawless,
                 clearTimes = stage.clearTimes.ConvertAll(record =>
                     new ClearTimeRecord { seconds = record.seconds })
             });
@@ -221,7 +226,8 @@ namespace Roll_a_Ball.OutGame
                 version = source.version,
                 currency = source.currency,
                 stages = stages,
-                purchasedItemIds = new List<string>(source.purchasedItemIds)
+                purchasedItemIds = new List<string>(source.purchasedItemIds),
+                equippedItemIds = new List<string>(source.equippedItemIds)
             };
         }
     }
