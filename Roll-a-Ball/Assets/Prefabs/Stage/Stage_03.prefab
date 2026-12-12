@@ -5594,6 +5594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LogCrossing
   logs: {fileID: 5624558538358509389}
   creak: {fileID: 8300000, guid: 9ab501197005b634e8690589ece9d3b8, type: 3}
+  steeringDriftAmount: 0.12
 --- !u!1 &506495008937310512
 GameObject:
   m_ObjectHideFlags: 0
@@ -41385,6 +41386,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LogCrossing
   logs: {fileID: 5386520494338081819}
   creak: {fileID: 8300000, guid: 9ab501197005b634e8690589ece9d3b8, type: 3}
+  steeringDriftAmount: 0.12
 --- !u!1 &2726386430851172175
 GameObject:
   m_ObjectHideFlags: 0
@@ -58354,6 +58356,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LogCrossing
   logs: {fileID: 3963271399145077664}
   creak: {fileID: 8300000, guid: 9ab501197005b634e8690589ece9d3b8, type: 3}
+  steeringDriftAmount: 0.12
 --- !u!1 &4148993821698930090
 GameObject:
   m_ObjectHideFlags: 0
