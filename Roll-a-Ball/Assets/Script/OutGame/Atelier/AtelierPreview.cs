@@ -39,7 +39,7 @@ namespace Roll_a_Ball.OutGame
             backdrop.localPosition = Vector3.forward * 5;
             bg.GetComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
             background = bg.GetComponent<MeshRenderer>();
-            background.sharedMaterial = Resources.Load<Material>("Atelier/Stage");
+            background.sharedMaterial = AtelierTheme.Load()?.StagePreviewMaterial;
         }
 
         public void Show(string[] outfit, int category, Color color)

@@ -24,3 +24,6 @@ MonoBehaviour:
   keycap: {fileID: 21300000, guid: 15900347630608749a547d6889f236f4, type: 3}
   padlock: {fileID: 21300000, guid: 16ec43a2b0b4b2045b1b2a8b45d945a8, type: 3}
   click: {fileID: 8300000, guid: 45151ac3775413e40beb7e5f6c158cc6, type: 3}
+  orbMaterial: {fileID: 2100000, guid: c1afbe5b95703ec4d8ee64a5084856e7, type: 2}
+  stagePreviewMaterial: {fileID: 2100000, guid: 205ce8aebcba99745813e74424305cca, type: 2}
+  confettiMaterial: {fileID: 2100000, guid: 5116641be408aeb47a11ba176fd980f3, type: 2}

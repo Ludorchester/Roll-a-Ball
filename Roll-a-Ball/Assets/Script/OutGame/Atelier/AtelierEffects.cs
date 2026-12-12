@@ -33,7 +33,7 @@ namespace Roll_a_Ball.OutGame
             mesh.MarkDynamic();
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = go.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = Resources.Load<Material>("Atelier/Confetti");
+            renderer.sharedMaterial = AtelierTheme.Load()?.ConfettiMaterial;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
         }

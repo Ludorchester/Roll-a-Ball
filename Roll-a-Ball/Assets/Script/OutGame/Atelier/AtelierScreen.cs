@@ -33,7 +33,7 @@ namespace Roll_a_Ball.OutGame
             custom = customize;
             backToShop = fromShop;
             input = GetComponent<UiInputScope>();
-            theme = Resources.Load<AtelierTheme>("Atelier/Theme");
+            theme = AtelierTheme.Load();
             font = GetComponentInChildren<TMP_Text>(true).font;
             curve = Resources.Load<Sprite>("Atelier/Panel");
             foreach (Transform child in transform)
