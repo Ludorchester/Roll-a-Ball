@@ -42,7 +42,7 @@ namespace Roll_a_Ball.OutGame
         /// </summary>
         internal static bool IsStageAvailable(string stageId)
         {
-            return HasStagePrefabs ? GetStagePrefab(stageId) != null : stageId == GameDataManager.InitialStageId;
+            return stageId == GameDataManager.InitialStageId || GetStagePrefab(stageId) != null;
         }
 
         /// <summary>

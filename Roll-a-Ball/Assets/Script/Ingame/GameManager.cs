@@ -28,6 +28,12 @@ public class GameManager : MonoBehaviour
     /// このプレイの取得金額が変わったときに通知する
     /// </summary>
     public event Action CollectedCoinsChanged;
+    public int RegularCount { get; private set; }
+    public int BonusCount { get; private set; }
+    public int RegularTotal { get; private set; }
+    public int BonusTotal { get; private set; }
+    public bool HasFullCollection => RegularTotal + BonusTotal > 0 &&
+        RegularCount == RegularTotal && BonusCount == BonusTotal;
 
     /// <summary>
     /// ゲーム開始時に呼び出され、GameManagerが重複しないようにチェックした上で、instanceに登録
@@ -48,7 +54,9 @@ public class GameManager : MonoBehaviour
     /// </summary>
     /// <param name="amount">取得する正の金額</param>
     /// <returns>所持金への保存と取得金額の更新に成功した場合は true</returns>
-    public bool TryCollectCoin(int amount)
+    public bool TryCollectCoin(int amount) => TryCollectCoin(amount, false);
+
+    public bool TryCollectCoin(int amount, bool bonus)
     {
         if (isStageCompleted || amount <= 0 || amount > int.MaxValue - CollectedCoins)
         {
@@ -61,6 +69,15 @@ public class GameManager : MonoBehaviour
         }
 
         CollectedCoins += amount;
+        if (bonus)
+        {
+            BonusCount++;
+        }
+        else
+        {
+            RegularCount++;
+        }
+
         CollectedCoinsChanged?.Invoke();
         return true;
     }
@@ -70,6 +87,18 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void Start()
     {
+        // StagePrefabLoader.Awake の後に、今回のコースで有効なコインだけを集計する。
+        foreach (var coin in FindObjectsByType<Coin>(FindObjectsSortMode.None))
+        {
+            if (coin.IsBonus)
+            {
+                BonusTotal++;
+            }
+            else
+            {
+                RegularTotal++;
+            }
+        }
         if (result == null)
         {
             Debug.LogError("GameManager にリザルト画面が設定されていません。", this);

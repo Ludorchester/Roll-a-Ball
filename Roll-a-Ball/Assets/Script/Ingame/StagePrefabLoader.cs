@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// 選択したステージ Prefab を読み込み、一件もない場合は GameplayScene の配置を使う
 /// </summary>
-[DefaultExecutionOrder(-2000)]
+[DefaultExecutionOrder(-900)] // GameManager の初期化後にステージの演出を有効化する
 public sealed class StagePrefabLoader : MonoBehaviour
 {
     [SerializeField, Tooltip("Prefab がある場合に非表示にする配置済みのステージとゴールです。Player、カメラ、UI は含めません。")]
@@ -25,6 +25,10 @@ public sealed class StagePrefabLoader : MonoBehaviour
         var stagePrefab = StagePrefabCatalog.GetStagePrefab(StageSelectionContext.SelectedStageId);
         if (stagePrefab == null)
         {
+            if (StageSelectionContext.SelectedStageId == GameDataManager.InitialStageId)
+            {
+                return; // ステージ1はシーンの配置を使う
+            }
             Debug.LogError($"選択されたステージ Prefab が存在しません: {StageSelectionContext.SelectedStageId}", this);
             return;
         }

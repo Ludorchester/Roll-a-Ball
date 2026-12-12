@@ -18,6 +18,10 @@ namespace Roll_a_Ball.OutGame
         [SerializeField] private TMP_Text resultWallet;
         private int startingCurrency;
         private GameManager gameManager;
+        private Player player;
+        private int checkpointCount;
+        private int shownCheckpoint = -1;
+        private string stageLabel;
 
         /// <summary>
         /// コイン取得前の所持金を記録し、現在のステージを表示する
@@ -46,7 +50,23 @@ namespace Roll_a_Ball.OutGame
             var number = definition != null ? definition.StageNumber : 1;
 
             stageName.text = definition != null ? definition.DisplayName : $"STAGE {number:00}";
-            journeyLabel.text = $"STAGE {number:00}";
+            stageLabel = $"STAGE {number:00}";
+            journeyLabel.text = stageLabel;
+            player = FindFirstObjectByType<Player>();
+            if (player != null)
+            {
+                foreach (var point in FindObjectsByType<CheckPoint>(FindObjectsSortMode.None))
+                {
+                    if (point != player.StartPoint)
+                    {
+                        checkpointCount++;
+                    }
+                }
+
+                journeyLabel.enableAutoSizing = true;
+                journeyLabel.fontSizeMin = 14;
+                journeyLabel.fontSizeMax = 20;
+            }
             for (var index = 0; index < stageDots.Length; index++)
             {
                 stageDots[index].color = index + 1 == number
@@ -63,6 +83,12 @@ namespace Roll_a_Ball.OutGame
             if (gameManager == null)
             {
                 return;
+            }
+
+            if (checkpointCount > 0 && player != null && shownCheckpoint != player.ReachedCheckpoints)
+            {
+                shownCheckpoint = player.ReachedCheckpoints;
+                journeyLabel.text = $"{stageLabel}    CP {shownCheckpoint}/{checkpointCount}";
             }
 
             if (gameManager.isStageCompleted)
