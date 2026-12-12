@@ -33,7 +33,8 @@ public sealed class OrchardFan : MonoBehaviour
         }
 
         rotor.Rotate(0, 0, -(74 + 420 * leading) * Time.deltaTime);
-        motor.volume = (.08f + leading * acceleration * .055f) * GameSettings.SeVolume;
+        // Several orchard fans can be audible together, so keep their motor bed below gameplay SE.
+        motor.volume = (.08f + leading * acceleration * .055f) * .45f * GameSettings.SeVolume;
         motor.pitch = .65f + .48f * leading;
         var emission = gust.emission;
         emission.rateOverTime = 1 + 28 * power * gustBoost;
