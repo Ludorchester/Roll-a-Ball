@@ -4,6 +4,8 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider), typeof(AudioSource))]
 public sealed class OrchardFan : MonoBehaviour
 {
+    private const float MotorVolumeScale = .2f;
+
     [SerializeField] private Transform rotor;
     [SerializeField] private Transform[] leaves;
     [SerializeField] private ParticleSystem gust;
@@ -34,7 +36,7 @@ public sealed class OrchardFan : MonoBehaviour
 
         rotor.Rotate(0, 0, -(74 + 420 * leading) * Time.deltaTime);
         // Several orchard fans can be audible together, so keep their motor bed below gameplay SE.
-        motor.volume = (.08f + leading * acceleration * .055f) * .45f * GameSettings.SeVolume;
+        motor.volume = (.08f + leading * acceleration * .055f) * MotorVolumeScale * GameSettings.SeVolume;
         motor.pitch = .65f + .48f * leading;
         var emission = gust.emission;
         emission.rateOverTime = 1 + 28 * power * gustBoost;
