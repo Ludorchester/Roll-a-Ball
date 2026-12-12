@@ -410,10 +410,11 @@ namespace Roll_a_Ball.OutGame
             }
 
             var configuredStages = stages;
-            stages = entries.Select(entry =>
+            var numbers = entries.Select(entry => entry.stageNumber).Append(1).Distinct().OrderBy(number => number);
+            stages = numbers.Select(number =>
             {
-                var template = configuredStages.FirstOrDefault(stage => stage.StageNumber == entry.stageNumber);
-                return StageDefinition.FromPrefab(entry.stageNumber, template ?? configuredStages[0], template != null);
+                var template = configuredStages.FirstOrDefault(stage => stage.StageNumber == number);
+                return StageDefinition.FromPrefab(number, template ?? configuredStages[0], template != null);
             }).ToArray();
         }
 

@@ -36,7 +36,10 @@ namespace Roll_a_Ball.OutGame
                 return;
             }
 
-            if (!GameDataManager.TryMarkStageCleared(stageId))
+            var retries = FindFirstObjectByType<PlayerRespawnController>();
+            if (!GameDataManager.TryMarkStageCleared(stageId,
+                GameManager.instance != null && GameManager.instance.HasFullCollection,
+                retries != null && !retries.HasDied))
             {
                 Debug.LogError($"ステージをクリア済みに保存できませんでした: {stageId}", this);
                 return;

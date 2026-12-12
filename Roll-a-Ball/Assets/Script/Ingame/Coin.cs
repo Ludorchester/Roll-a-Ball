@@ -15,6 +15,7 @@ public class Coin : MonoBehaviour
     private Vector3 flashLocalEulerAngles;
 
     private bool collected;
+    public bool IsBonus => isLargeCoin;
 
     /// <summary>
     /// プレイヤーの接触で所持金とこのプレイの取得金額を加算し、成功したコインを消す
@@ -33,7 +34,7 @@ public class Coin : MonoBehaviour
             return;
         }
 
-        if (!GameManager.instance.TryCollectCoin(coinAmount))
+        if (!GameManager.instance.TryCollectCoin(coinAmount, isLargeCoin))
         {
             Debug.LogWarning($"Coin: 所持コインを加算できませんでした。取得金額: {coinAmount}", this);
             return;
