@@ -16,6 +16,7 @@ namespace Roll_a_Ball.OutGame
         public int currency;
         public List<StageProgressData> stages = new List<StageProgressData>();
         public List<string> purchasedItemIds = new List<string>();
+        public List<string> equippedItemIds = new List<string>();
     }
 
     /// <summary>
@@ -27,6 +28,8 @@ namespace Roll_a_Ball.OutGame
         public string stageId;
         public bool isUnlocked;
         public bool isCleared;
+        public bool allCoins;
+        public bool flawless;
         public List<ClearTimeRecord> clearTimes = new List<ClearTimeRecord>();
     }
 

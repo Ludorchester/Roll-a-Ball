@@ -37,6 +37,7 @@ public sealed class PlayerRespawnController : MonoBehaviour
         get;
         private set;
     }
+    public bool HasDied { get; private set; }
 
     /// <summary>
     /// 同一オブジェクトの操作と物理参照および初期復帰位置を保持する
@@ -63,6 +64,7 @@ public sealed class PlayerRespawnController : MonoBehaviour
         }
 
         IsRespawning = true;
+        HasDied = true;
         isKinematic = rb.isKinematic;
         player.ClearMovement();
         if (!rb.isKinematic)

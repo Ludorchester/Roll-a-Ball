@@ -156,6 +156,9 @@ namespace Roll_a_Ball.OutGame
         /// <param name="stageId">クリアしたステージを識別する安定 ID</param>
         /// <returns>クリア済み、または新たに保存できた場合は true</returns>
         public static bool TryMarkStageCleared(string stageId)
+            => TryMarkStageCleared(stageId, false, false);
+
+        public static bool TryMarkStageCleared(string stageId, bool allCoins, bool flawless)
         {
             EnsureInitialized();
             if (string.IsNullOrWhiteSpace(stageId))
@@ -169,7 +172,8 @@ namespace Roll_a_Ball.OutGame
                 return false;
             }
 
-            if (currentStage.isCleared)
+            if (currentStage.isCleared && (!allCoins || currentStage.allCoins) &&
+                (!flawless || currentStage.flawless))
             {
                 return true;
             }
@@ -177,6 +181,102 @@ namespace Roll_a_Ball.OutGame
             var candidate = GameDataAlgorithm.Clone(saveData);
             var candidateStage = FindStage(candidate, stageId);
             candidateStage.isCleared = true;
+            candidateStage.allCoins |= allCoins;
+            candidateStage.flawless |= flawless;
+            return TryCommit(candidate);
+        }
+
+        public static string GetShopRequirement(int rule)
+        {
+            EnsureInitialized();
+            if (rule == 0)
+            {
+                return null;
+            }
+
+            if (rule > 0)
+            {
+                return IsStageCleared($"stage-{rule}") ? null : $"STAGE {rule:00} クリアで解放";
+            }
+
+            int done = 0;
+            for (int i = 1; i <= 3; i++)
+            {
+                var record = FindStage($"stage-{i}");
+                if (record != null && (rule == -1 ? record.flawless : record.allCoins))
+                {
+                    done++;
+                }
+            }
+            if (done == 3)
+            {
+                return null;
+            }
+
+            return (rule == -1 ? "ノーミスクリア" : "全コイン回収クリア") + $"  {done}/3";
+        }
+
+        public static string[] ReadOutfit()
+        {
+            EnsureInitialized();
+            var result = new string[5];
+            var catalog = Resources.Load<ShopItemCatalog>("ShopItemCatalog");
+            if (catalog == null)
+            {
+                return result;
+            }
+
+            foreach (var item in catalog.Items)
+            {
+                if (item.Slot >= 0 && item.Slot < result.Length && saveData.equippedItemIds.Contains(item.Id) && item.Owned)
+                {
+                    result[item.Slot] = item.Id;
+                }
+            }
+
+            return result;
+        }
+
+        public static bool SaveOutfit(string[] outfit)
+        {
+            EnsureInitialized();
+            if (outfit == null || outfit.Length != 5)
+            {
+                return false;
+            }
+
+            var catalog = Resources.Load<ShopItemCatalog>("ShopItemCatalog");
+            if (catalog == null)
+            {
+                return false;
+            }
+
+            var candidate = GameDataAlgorithm.Clone(saveData);
+            candidate.equippedItemIds.Clear();
+            for (int i = 0; i < outfit.Length; i++)
+            {
+                if (string.IsNullOrEmpty(outfit[i]))
+                {
+                    continue;
+                }
+
+                var valid = false;
+                foreach (var item in catalog.Items)
+                {
+                    if (item.Slot == i && item.Id == outfit[i] && item.Owned)
+                    {
+                        valid = true;
+                        break;
+                    }
+                }
+
+                if (!valid)
+                {
+                    return false;
+                }
+
+                candidate.equippedItemIds.Add(outfit[i]);
+            }
             return TryCommit(candidate);
         }
 
@@ -274,6 +374,12 @@ namespace Roll_a_Ball.OutGame
             }
 
             return clearTimes;
+        }
+
+        public static bool TryPurchaseProduct(ShopItemDefinition product)
+        {
+            return product != null && product.LockReason == null && !product.Owned &&
+                   TryPurchaseItem(product.Id, product.Price, product.PurchaseLimit, out _);
         }
 
         /// <summary>

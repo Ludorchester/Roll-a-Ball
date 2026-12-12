@@ -33,7 +33,8 @@ public sealed class PlayerFracturePresentation : MonoBehaviour
         var material = sourceRenderer.sharedMaterial;
         var color = material != null && material.HasProperty("_BaseColor")
             ? material.GetColor("_BaseColor") : Color.gray;
-        if (!effect.Play(sourceMesh.sharedMesh, sourceMesh.transform, color, sourceRenderer.bounds.min.y))
+        var outfit = sourceRenderer.GetComponent<Roll_a_Ball.OutGame.PlayerOutfit>();
+        if (!effect.Play(sourceMesh.sharedMesh, sourceMesh.transform, color, sourceRenderer.bounds.min.y, outfit ? outfit.Skin : null))
         {
             return 0f;
         }

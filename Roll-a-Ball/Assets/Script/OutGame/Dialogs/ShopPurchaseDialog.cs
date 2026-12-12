@@ -74,8 +74,8 @@ namespace Roll_a_Ball.OutGame
             nameLabel.text = item.DisplayName;
             descriptionLabel.text = item.Description;
             var isSoldOut = GameDataManager.GetItemPurchaseCount(item.Id) >= item.PurchaseLimit;
-            priceValueLabel.text = isSoldOut ? "売り切れ" : item.Price.ToString("N0");
-            purchaseButton.interactable = !isSoldOut && GameDataManager.Currency >= item.Price;
+            priceValueLabel.text = isSoldOut ? "売り切れ" : $"{item.Price:N0} コイン";
+            purchaseButton.interactable = !isSoldOut && item.LockReason == null && GameDataManager.Currency >= item.Price;
             purchaseButton.onClick.AddListener(Accept);
             cancelButton.onClick.AddListener(Cancel);
             if (purchaseButton.interactable)
@@ -110,6 +110,14 @@ namespace Roll_a_Ball.OutGame
         private void Accept()
         {
             Complete(true);
+        }
+
+        private void Update()
+        {
+            if (isReady && inputScope.CanReceiveInput && Input.GetKeyDown(KeyCode.Escape))
+            {
+                Cancel();
+            }
         }
 
         /// <summary>

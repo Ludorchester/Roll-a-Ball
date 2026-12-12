@@ -25,6 +25,14 @@ namespace Roll_a_Ball.OutGame
         private int purchaseLimit = 1;
         [SerializeField, Tooltip("画面に表示する商品画像です。")]
         private Sprite icon;
+        [SerializeField] private int slot;
+        [SerializeField] private int requirement;
+        [SerializeField] private string previewHue;
+        public string PreviewHue => previewHue;
+        public int Slot => slot;
+        public int Requirement => requirement;
+        public bool Owned => GameDataManager.IsItemPurchased(Id);
+        public string LockReason => Owned ? null : GameDataManager.GetShopRequirement(requirement);
 
         /// <summary>
         /// 商品を識別する安定 ID を取得する

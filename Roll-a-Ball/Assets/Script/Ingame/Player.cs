@@ -13,6 +13,11 @@ public class Player : MonoBehaviour
     private List<CheckPoint> checkPoints = new List<CheckPoint>(); //リスポーン地点
 
     private bool isJumping = false;//ジャンプ中か
+    private float lastContactTime = float.NegativeInfinity;
+    private float coastTime;
+
+    [SerializeField, Min(0), Tooltip("入力を離したときだけ働く、路面上の転がり抵抗")]
+    private float rollingResistance = 2.85f;
 
     [Header("移動設定")]
 
@@ -46,6 +51,10 @@ public class Player : MonoBehaviour
     /// 復帰処理中かを取得し接触側が死亡状態を判断できるようにする
     /// </summary>
     public bool IsRespawning => respawnController != null && respawnController.IsRespawning;
+    public bool AtGoal => isGoal;
+    public bool IsJumping => isJumping;
+    public int ReachedCheckpoints => checkPoints.Count - (startPoint != null ? 1 : 0);
+    public CheckPoint StartPoint => startPoint;
 
     /// <summary>
     /// 生存中でチェックポイントやゴールとの接触を受け付けられるかを取得する
@@ -71,6 +80,13 @@ public class Player : MonoBehaviour
     private void Start()
     {
         ResetCheckpoints();
+        gameObject.AddComponent<PlayerLocator>();
+        gameObject.AddComponent<WoodlandEncounters>();
+        var outfit = GameDataManager.ReadOutfit();
+        if (System.Array.Exists(outfit, item => !string.IsNullOrEmpty(item)))
+        {
+            gameObject.AddComponent<PlayerOutfit>().Wear(outfit);
+        }
     }
 
     /// <summary>
@@ -129,18 +145,26 @@ public class Player : MonoBehaviour
     /// </summary>
     private void FixedUpdate()
     {
-        if (!CanReceiveGameplayContact || UiInputScope.BlocksPlayer)
+        if (!CanReceiveGameplayContact || rb.isKinematic || UiInputScope.BlocksPlayer)
         {
             return;
         }
         var currentMaxSpeed = isJumping ? jumpMaxSpeed : normalMaxSpeed;
+        var horizontalVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
 
         if (moveDirection != Vector3.zero)//入力がある
         {
+            coastTime = 0f;
             rb.AddForce(moveDirection * acceleration, ForceMode.Acceleration);//入力方向に加速度分力を加える(質量依存なし)
         }
+        else if (Time.fixedTime - lastContactTime <= 1.5f * Time.fixedDeltaTime)
+        {
+            // キーを切り替える瞬間は惰性を保つ。風や傾斜の外力は残す。
+            coastTime += Time.fixedDeltaTime;
+            float drag = rollingResistance * Mathf.SmoothStep(0, 1, (coastTime - .07f) / .2f);
+            rb.AddForce(-Vector3.ClampMagnitude(horizontalVelocity * 3f, drag), ForceMode.Acceleration);
+        }
 
-        var horizontalVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);//水平方向の速度取得
         if (horizontalVelocity.magnitude > currentMaxSpeed)//最大速度を超えた
         {
             horizontalVelocity = horizontalVelocity.normalized * currentMaxSpeed;//最大速度にする
@@ -165,9 +189,26 @@ public class Player : MonoBehaviour
     /// </summary>
     private void OnCollisionEnter(Collision collision)
     {
+        RecordGroundContact(collision);
         if (collision.gameObject.CompareTag("Ground"))
         {
             isJumping = false;//ジャンプ中ではない
+        }
+    }
+
+    private void OnCollisionStay(Collision collision) => RecordGroundContact(collision);
+
+    private void RecordGroundContact(Collision collision)
+    {
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y < .65f)
+            {
+                continue;
+            }
+
+            lastContactTime = Time.fixedTime;
+            return;
         }
     }
 
@@ -239,6 +280,8 @@ public class Player : MonoBehaviour
     public void ClearMovement()
     {
         moveDirection = Vector3.zero;
+        coastTime = 0f;
+        lastContactTime = float.NegativeInfinity;
     }
 
     /// <summary>
