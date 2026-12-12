@@ -2763,7 +2763,7 @@ MonoBehaviour:
   - stageId: stage-2
     stageNumber: 2
     displayName: "\u8FF7\u3044\u306E\u5BC6\u96C6\u6797"
-    previewTexture: {fileID: 2800000, guid: ec8c1cf6e4200424cb85cdad0e99d4f7, type: 3}
+    previewTexture: {fileID: 2800000, guid: a3d740ff0d0e21d46bdb3313a6737af6, type: 3}
     playScene:
       scenePath: Assets/Scenes/GameplayScene.unity
       sceneGuid: a214e2a22156b4a43ab298b90d0eebf6
@@ -2771,7 +2771,7 @@ MonoBehaviour:
   - stageId: stage-3
     stageNumber: 3
     displayName: "\u305B\u305B\u3089\u304E\u306E\u4E38\u592A\u6A4B"
-    previewTexture: {fileID: 2800000, guid: ec8c1cf6e4200424cb85cdad0e99d4f7, type: 3}
+    previewTexture: {fileID: 2800000, guid: 51fcad9f78cbfeb43ac964b942810dcd, type: 3}
     playScene:
       scenePath: Assets/Scenes/GameplayScene.unity
       sceneGuid: a214e2a22156b4a43ab298b90d0eebf6
@@ -5141,7 +5141,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5171,7 +5171,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Mask
   m_ShowMaskGraphic: 0
 --- !u!1 &8650429384120228465
@@ -5613,7 +5613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9037938919529902390, guid: 63b4ac7f8f22ce54b8037c837106c343, type: 3}
       propertyPath: m_fontAsset
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: cbf8a21ba98b7da4cb6b0d9c6eb7ca2f, type: 2}
     - target: {fileID: 9037938919529902390, guid: 63b4ac7f8f22ce54b8037c837106c343, type: 3}
       propertyPath: m_fontColor.b
