@@ -48,7 +48,7 @@ namespace Roll_a_Ball.OutGame
         {
             props = new MaterialPropertyBlock();
             slots = (string[])outfit.Clone();
-            finish = Resources.Load<Material>("Atelier/Orb");
+            finish = AtelierTheme.Load()?.OrbMaterial;
             ball = Node("Ball", transform, Vector3.zero);
             int style = System.Array.IndexOf(new[] { "", "aqua", "apple", "football", "wood", "crystal", "cosmos", "gold" }, slots[0]);
             if (preview || style > 0)
