@@ -653,6 +653,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SettingsDialogHost
       objectReference: {fileID: 0}
+    - target: {fileID: 8002756035408588895, guid: f69004348f1e37249b488e7d79f096c8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8814182228151332509, guid: f69004348f1e37249b488e7d79f096c8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
