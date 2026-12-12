@@ -6,9 +6,14 @@ public sealed class LogCrossing : MonoBehaviour
 {
     [SerializeField] private Transform logs;
     [SerializeField] private AudioClip creak;
+    [SerializeField, Range(0f, .25f), Tooltip("丸太の揺れに合わせて入力へ加える横ブレ。最大値 0.12 は約 7 度のずれです。")]
+    private float steeringDriftAmount = .12f;
     private AudioSource roll;
     private Rigidbody ball;
     private float weight;
+
+    public Vector3 PlayerSteeringDrift =>
+        transform.right * (Mathf.Sin(Time.time * 6f) * weight * steeringDriftAmount);
 
     private void Awake() => roll = GetComponent<AudioSource>();
     private void OnTriggerEnter(Collider other)

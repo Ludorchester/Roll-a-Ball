@@ -15,6 +15,7 @@ public class Player : MonoBehaviour
     private bool isJumping = false;//ジャンプ中か
     private float lastContactTime = float.NegativeInfinity;
     private float coastTime;
+    private LogCrossing unstableBridge;
 
     [SerializeField, Min(0), Tooltip("入力を離したときだけ働く、路面上の転がり抵抗")]
     private float rollingResistance = 2.85f;
@@ -136,6 +137,10 @@ public class Player : MonoBehaviour
         if (moveDirection != Vector3.zero)//入力がある
         {
             moveDirection.Normalize();//斜め移動が速くならない
+            if (unstableBridge != null)
+            {
+                moveDirection = (moveDirection + unstableBridge.PlayerSteeringDrift).normalized;
+            }
         }
     }
 
@@ -176,10 +181,23 @@ public class Player : MonoBehaviour
     /// </summary>
     private void OnTriggerEnter(Collider other)//衝突判定
     {
+        if (other.TryGetComponent(out LogCrossing crossing))
+        {
+            unstableBridge = crossing;
+        }
+
         if (CanReceiveGameplayContact && other.CompareTag("Goal"))
         {
             isGoal = true;
             rb.isKinematic = true;//物理演算を止める
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (unstableBridge != null && other.TryGetComponent(out LogCrossing crossing) && unstableBridge == crossing)
+        {
+            unstableBridge = null;
         }
     }
 
@@ -281,6 +299,7 @@ public class Player : MonoBehaviour
         moveDirection = Vector3.zero;
         coastTime = 0f;
         lastContactTime = float.NegativeInfinity;
+        unstableBridge = null;
     }
 
     /// <summary>
