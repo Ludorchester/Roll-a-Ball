@@ -138393,11 +138393,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6177831829103578798, guid: 371c2f2db6076204094f8159f463c2a1, type: 3}
       propertyPath: m_Size.x
-      value: 13
+      value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 6177831829103578798, guid: 371c2f2db6076204094f8159f463c2a1, type: 3}
       propertyPath: m_Center.y
-      value: 0
+      value: 0.9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
