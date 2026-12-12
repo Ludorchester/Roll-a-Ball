@@ -81,7 +81,6 @@ public class Player : MonoBehaviour
     {
         ResetCheckpoints();
         gameObject.AddComponent<PlayerLocator>();
-        gameObject.AddComponent<WoodlandEncounters>();
         var outfit = GameDataManager.ReadOutfit();
         if (System.Array.Exists(outfit, item => !string.IsNullOrEmpty(item)))
         {
